@@ -1,0 +1,308 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html,
+  body,
+  #app {
+    min-height: 100%;
+    margin: 0;
+  }
+
+  body {
+    @apply bg-[#f4f7fb] font-sans text-text-primary antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading;
+  }
+
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-primary;
+  }
+}
+
+@layer utilities {
+  .logo-brand-tint {
+    filter: brightness(1.12) saturate(1.5) contrast(1.05);
+  }
+
+  /* ── Ambient Light Studio Canvas ── */
+  .glass-ambient-light {
+    background-color: #f4f7fb;
+    background-image:
+      radial-gradient(960px circle at 8% 4%, rgba(59, 130, 246, 0.13), transparent 56%),
+      radial-gradient(880px circle at 92% 14%, rgba(207, 167, 138, 0.22), transparent 54%),
+      radial-gradient(920px circle at 14% 52%, rgba(207, 167, 138, 0.16), transparent 58%),
+      radial-gradient(920px circle at 88% 78%, rgba(14, 165, 233, 0.12), transparent 58%);
+  }
+
+  /* ── Frosted Light Glassmorphism Surfaces ── */
+  .glass-surface-light {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.84) 0%, rgba(248, 250, 252, 0.64) 100%);
+    -webkit-backdrop-filter: blur(22px) saturate(175%);
+    backdrop-filter: blur(22px) saturate(175%);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow:
+      0 18px 42px rgba(15, 23, 42, 0.065),
+      0 2px 8px rgba(15, 23, 42, 0.03),
+      inset 0 1px 0 rgba(255, 255, 255, 0.98);
+  }
+
+  .glass-tile-light {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.88) 0%, rgba(241, 245, 249, 0.68) 100%);
+    -webkit-backdrop-filter: blur(16px) saturate(165%);
+    backdrop-filter: blur(16px) saturate(165%);
+    border: 1px solid rgba(255, 255, 255, 0.92);
+    box-shadow:
+      0 8px 22px rgba(15, 23, 42, 0.055),
+      inset 0 1px 0 rgba(255, 255, 255, 0.96);
+    transition:
+      transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 240ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 200ms ease,
+      background 200ms ease;
+  }
+
+  .glass-tile-light:hover {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 250, 245, 0.85) 100%);
+    border-color: rgba(179, 135, 106, 0.5);
+    box-shadow:
+      0 16px 34px rgba(0, 31, 63, 0.1),
+      inset 0 1px 0 rgba(255, 255, 255, 1);
+    transform: translateY(-3px);
+  }
+
+  .glass-input-light {
+    background: rgba(255, 255, 255, 0.78);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    color: #0f172a;
+    box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04);
+    transition:
+      border-color 180ms ease,
+      background-color 180ms ease,
+      box-shadow 180ms ease;
+  }
+
+  .glass-input-light:focus {
+    background: rgba(255, 255, 255, 0.96);
+    border-color: #001f3f;
+    box-shadow: 0 0 0 3px rgba(0, 31, 63, 0.08);
+  }
+
+  /* ── Kinetic Keyframes & Fluid Motion Utilities ── */
+  @keyframes orbDrift {
+    0%, 100% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    33% {
+      transform: translate3d(36px, -24px, 0) scale(1.06);
+    }
+    66% {
+      transform: translate3d(-26px, 22px, 0) scale(0.96);
+    }
+  }
+
+  @keyframes orbDriftReverse {
+    0%, 100% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    40% {
+      transform: translate3d(-34px, 26px, 0) scale(1.07);
+    }
+    75% {
+      transform: translate3d(28px, -18px, 0) scale(0.95);
+    }
+  }
+
+  @keyframes heroRise {
+    0% {
+      opacity: 0;
+      transform: translate3d(0, 22px, 0);
+      filter: blur(6px);
+    }
+    100% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      filter: blur(0);
+    }
+  }
+
+  @keyframes serviceCardRise {
+    0% {
+      opacity: 0;
+      transform: translate3d(0, 22px, 0) scale(0.98);
+    }
+    100% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+  }
+
+  @keyframes spotlightFadeIn {
+    0% {
+      opacity: 0;
+      transform: translate3d(0, 14px, 0) scale(0.992);
+    }
+    100% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+  }
+
+  @keyframes marqueeSlide {
+    0% {
+      transform: translate3d(0, 0, 0);
+    }
+    100% {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  @keyframes floatGentle {
+    0%, 100% {
+      transform: translate3d(0, 0, 0);
+    }
+    50% {
+      transform: translate3d(0, -6px, 0);
+    }
+  }
+
+  @keyframes shimmerSweep {
+    0% {
+      transform: translateX(-120%) skewX(-18deg);
+    }
+    100% {
+      transform: translateX(220%) skewX(-18deg);
+    }
+  }
+
+  .animate-orb-slow {
+    animation: orbDrift 18s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .animate-orb-reverse {
+    animation: orbDriftReverse 22s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .animate-hero-rise {
+    animation: heroRise 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .animate-service-card {
+    animation: serviceCardRise 0.48s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .animate-spotlight {
+    animation: spotlightFadeIn 0.36s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .animate-float-gentle {
+    animation: floatGentle 5.5s ease-in-out infinite;
+  }
+
+  .brand-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marqueeSlide 28s linear infinite;
+    will-change: transform;
+  }
+
+  .brand-marquee-track:hover {
+    animation-play-state: paused;
+  }
+
+  /* Scroll-reveal transition states */
+  .reveal-block {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+    transition:
+      opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+  }
+
+  .reveal-block.is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  /* Specular hover sweep for primary buttons */
+  .btn-shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-shimmer::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 45%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+    transform: translateX(-140%) skewX(-18deg);
+    pointer-events: none;
+  }
+
+  .btn-shimmer:hover::after {
+    animation: shimmerSweep 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* Precision top scroll progress indicator (GPU scaleX only) */
+  .scroll-progress-bar {
+    transform-origin: left center;
+    will-change: transform;
+  }
+
+  /* Subtle 3D spatial depth lift for editorial glass cards */
+  .card-3d-lift {
+    transform: perspective(1000px) translateZ(0);
+    transition:
+      transform 340ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 340ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 220ms ease;
+    will-change: transform;
+  }
+
+  .card-3d-lift:hover {
+    transform: perspective(1000px) translateY(-6px) rotateX(1.8deg) translateZ(8px);
+    box-shadow:
+      0 28px 60px rgba(0, 31, 63, 0.11),
+      0 4px 12px rgba(15, 23, 42, 0.05),
+      inset 0 1px 0 rgba(255, 255, 255, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-orb-slow,
+  .animate-orb-reverse,
+  .animate-hero-rise,
+  .animate-service-card,
+  .animate-spotlight,
+  .animate-float-gentle,
+  .brand-marquee-track,
+  .btn-shimmer::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .reveal-block {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

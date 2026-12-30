@@ -1,0 +1,21 @@
+{
+  "name": "biltronix-sales-monorepo",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "biltronix-api",
+    "biltronix-react"
+  ],
+  "scripts": {
+    "dev": "node biltronix-api/src/server.js",
+    "dev:api": "npm run dev --workspace biltronix-api",
+    "dev:web": "npm run dev --workspace biltronix-react",
+    "build": "npm run build --workspace biltronix-react && rm -rf dist && cp -r biltronix-react/dist dist",
+    "start": "node biltronix-api/src/server.js",
+    "cf:dev": "npx wrangler dev",
+    "cf:deploy": "npm run build && npx wrangler deploy",
+    "cf:d1:init:local": "npx wrangler d1 execute biltronix-db --local --file=./d1/schema.sql",
+    "cf:d1:init:remote": "npx wrangler d1 execute biltronix-db --remote --file=./d1/schema.sql",
+    "lint": "node --check worker/index.js && node --check biltronix-api/src/server.js && node --check biltronix-api/src/store.js && node --check biltronix-api/src/seo.js"
+  }
+}

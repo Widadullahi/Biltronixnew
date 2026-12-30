@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Allow: /sales
+Allow: /car-tips
+Allow: /inspection-app
+Disallow: /admin
+Disallow: /inspection-app/dashboard
+Disallow: /api/

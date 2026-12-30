@@ -1,0 +1,49 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "biltronix-automobile",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-01-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/robots.txt", "/sitemap.xml", "/llms.txt", "/", "/sales", "/car-tips", "/inspection-app", "/inspection-app/dashboard", "/admin"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "biltronix-db",
+      "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+    }
+  ],
+  "vars": {
+    "ENVIRONMENT": "production",
+    "ACCESS_TOKEN_EXPIRES_IN": "15m",
+    "REFRESH_TOKEN_EXPIRES_IN": "30d",
+    "EMAIL_FROM": ""
+  }
+  // Optional: enable Cloudflare Email Service for inspector OTP password reset emails.
+  // First onboard your domain in Cloudflare Dashboard -> Compute -> Email Service -> Email Sending
+  // and set EMAIL_FROM above (e.g. "no-reply@yourdomain.com"). Sending to arbitrary external
+  // addresses requires the Workers Paid plan. Then uncomment below:
+  // "send_email": [
+  //   {
+  //     "name": "EMAIL"
+  //   }
+  // ]
+  //
+  // Optional: enable Cloudflare R2 for vehicle PDF scan reports up to 8 MB & offloaded images.
+  // Run: npx wrangler r2 bucket create biltronix-media
+  // Then uncomment below:
+  // "r2_buckets": [
+  //   {
+  //     "binding": "MEDIA_BUCKET",
+  //     "bucket_name": "biltronix-media"
+  //   }
+  // ]
+  //
+  // Required Worker Secrets (set via `npx wrangler secret put <NAME>` or Cloudflare Dashboard):
+  //   ADMIN_EMAIL
+  //   ADMIN_PASSWORD
+  //   JWT_SECRET
+}

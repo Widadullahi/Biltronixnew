@@ -1,0 +1,6 @@
+{
+  "name": "Biltronix Automobile",
+  "description": "Biltronix Automobile web platform with vehicle sales, automotive services booking, car tips, admin dashboard, and inspector reporting portal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

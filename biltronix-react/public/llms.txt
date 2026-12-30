@@ -1,0 +1,15 @@
+# Biltronix Automobile
+
+> Factory-grade automotive diagnostics, ECU/TCU cloning, Mild Hybrid & EV battery restoration, ADAS calibration, certified vehicle sales, VIN-matched OEM parts, and digital pre-purchase inspections in Nigeria.
+
+## Primary Pages
+- Home & Workshop Services (`/`)
+- Certified Vehicles & OEM Parts Store (`/sales`)
+- Pre-Purchase Inspection Portal (`/inspection-app`)
+- Car Maintenance Tips & Technical Guides (`/car-tips`)
+
+## Contact & Operating Hours
+- Email: biltronixtech@gmail.com
+- Phone / WhatsApp: +2347060882711 (https://wa.me/2347060882711)
+- Workshop Hours: Monday – Saturday, 9:00 AM – 6:00 PM WAT
+- Service Region: Nigeria (Lagos & Abuja)
