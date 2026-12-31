@@ -13,7 +13,7 @@
     {
       "binding": "DB",
       "database_name": "biltronix-db",
-      "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+      "database_id": "b907f4ff-5733-4b04-825d-831539a04854"
     }
   ],
   "vars": {
