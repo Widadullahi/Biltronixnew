@@ -97,7 +97,9 @@ export default function DiagnosticCar3D({ onSelectService, focusRequest }) {
 
   const [activeId, setActiveId] = useState('overview');
   const [cinemaReel, setCinemaReel] = useState(false);
-  const [dockCollapsed, setDockCollapsed] = useState(false);
+  const [dockCollapsed, setDockCollapsed] = useState(
+    () => typeof window !== 'undefined' && window.innerWidth < 640
+  );
 
   const activeSubsystem = SUBSYSTEMS.find((s) => s.id === activeId) || SUBSYSTEMS[0];
 
@@ -180,6 +182,7 @@ export default function DiagnosticCar3D({ onSelectService, focusRequest }) {
 
   const handleSelectSubsystem = (id) => {
     setCinemaReel(false);
+    setDockCollapsed(false);
     setActiveId(id);
   };
 
@@ -188,7 +191,9 @@ export default function DiagnosticCar3D({ onSelectService, focusRequest }) {
       ref={stageRef}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      className="relative h-full min-h-[420px] w-full overflow-hidden rounded-2xl border border-white/95 bg-[#eef3fa] shadow-[0_28px_70px_rgba(15,23,42,0.1)] sm:min-h-[500px] lg:min-h-[600px]"
+      className={`relative h-full w-full overflow-hidden rounded-2xl border border-white/95 bg-[#eef3fa] shadow-[0_28px_70px_rgba(15,23,42,0.1)] transition-[min-height] duration-300 sm:aspect-auto sm:min-h-[520px] lg:min-h-[600px] ${
+        dockCollapsed ? 'aspect-[16/10] min-h-[240px]' : 'min-h-[420px]'
+      }`}
       aria-label="Interactive photorealistic Biltronix diagnostic vehicle studio"
     >
       {/* 3D Perspective Parallax Stage */}
@@ -246,9 +251,9 @@ export default function DiagnosticCar3D({ onSelectService, focusRequest }) {
                 type="button"
                 onClick={() => handleSelectSubsystem(sub.id)}
                 style={{ left: `${sub.hotspot.x}%`, top: `${sub.hotspot.y}%` }}
-                className="group absolute -translate-x-1/2 -translate-y-1/2 flex items-center gap-1.5 rounded-full border border-white/90 bg-white/90 px-2.5 py-1.5 text-[11px] font-semibold text-slate-900 shadow-[0_10px_28px_rgba(15,23,42,0.22)] backdrop-blur-md transition-all duration-200 hover:scale-105 hover:border-brand-copper hover:bg-primary hover:text-white active:scale-95"
+                className="group absolute -translate-x-1/2 -translate-y-1/2 flex items-center gap-1.5 rounded-full border border-white/90 bg-white/95 p-1 text-[11px] font-semibold text-slate-900 shadow-[0_6px_18px_rgba(15,23,42,0.28)] backdrop-blur-md transition-all duration-200 hover:scale-105 hover:border-brand-copper hover:bg-primary hover:text-white active:scale-95 sm:px-2.5 sm:py-1.5"
               >
-                <span className="flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[9px] text-white transition-colors group-hover:bg-brand-copper group-hover:text-slate-950">
+                <span className="flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[9px] leading-none text-white transition-colors group-hover:bg-brand-copper group-hover:text-slate-950">
                   +
                 </span>
                 <span className="hidden whitespace-nowrap sm:inline">{sub.hotspot.label}</span>
@@ -282,13 +287,13 @@ export default function DiagnosticCar3D({ onSelectService, focusRequest }) {
         <button
           type="button"
           onClick={() => setDockCollapsed((v) => !v)}
-          className="mb-1.5 inline-flex items-center gap-1.5 rounded-lg border border-white/85 bg-white/88 px-3 py-1 text-[11px] font-semibold text-slate-700 shadow-sm backdrop-blur-md transition-colors hover:border-primary hover:text-primary"
+          className="mb-1.5 inline-flex items-center gap-1.5 rounded-lg border border-white/90 bg-white/95 px-3 py-1 text-[11px] font-semibold text-slate-800 shadow-md backdrop-blur-md transition-colors hover:border-primary hover:text-primary"
         >
           <span>{dockCollapsed ? '▴ Show Studio Controls' : '▾ Hide Controls'}</span>
         </button>
 
         {!dockCollapsed && (
-          <div className="w-full rounded-2xl border border-white/85 bg-white/88 p-3 text-slate-900 shadow-[0_18px_40px_rgba(15,23,42,0.16)] backdrop-blur-xl">
+          <div className="w-full rounded-2xl border border-white/90 bg-white/95 p-3 text-slate-900 shadow-[0_18px_40px_rgba(15,23,42,0.18)] backdrop-blur-xl">
             {/* Top row: Active view info + Cinema Reel + Direct Book */}
             <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/80 pb-2.5">
               <div className="min-w-0">
@@ -333,7 +338,7 @@ export default function DiagnosticCar3D({ onSelectService, focusRequest }) {
             </div>
 
             {/* Bottom row: Subsystem focus buttons */}
-            <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+            <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               {SUBSYSTEMS.map((sub) => (
                 <button
                   key={sub.id}

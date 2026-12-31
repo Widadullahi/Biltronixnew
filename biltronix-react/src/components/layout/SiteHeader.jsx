@@ -146,7 +146,7 @@ export default function SiteHeader({ variant = 'light' }) {
                         isDark
                           ? isActive
                             ? 'bg-slate-950/15 text-slate-950'
-                            : 'bg-white/8 text-brand-copper group-hover:bg-white/15'
+                            : 'bg-white/10 text-brand-copper group-hover:bg-white/15'
                           : isActive
                             ? 'bg-white/15 text-white'
                             : 'bg-slate-100 text-primary group-hover:bg-white'
@@ -230,7 +230,7 @@ export default function SiteHeader({ variant = 'light' }) {
       <header
         className={`sticky top-0 z-[100] w-full backdrop-blur-2xl transition-colors duration-200 ${
           isDark
-            ? 'border-b border-white/10 bg-[#05080f]/80 text-white shadow-[0_12px_36px_rgba(0,0,0,0.45)]'
+            ? 'border-b border-white/10 bg-[#060d1b]/95 text-white shadow-[0_12px_36px_rgba(0,0,0,0.45)]'
             : 'border-b border-slate-200/70 bg-white/85 text-text-primary shadow-[0_8px_30px_rgba(15,23,42,0.06)]'
         }`}
       >

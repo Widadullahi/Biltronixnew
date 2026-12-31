@@ -330,7 +330,7 @@ export default function CarTipsPage() {
                   transform: `perspective(1100px) rotateX(${heroTilt.rotateX}deg) rotateY(${heroTilt.rotateY}deg)`,
                 }}
               >
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
+                <div className="relative min-h-[340px] w-full overflow-hidden bg-slate-900 sm:min-h-0 sm:aspect-[16/10]">
                   <img
                     src={featuredTip.resolvedImage}
                     alt={featuredTip.title}
@@ -338,23 +338,23 @@ export default function CarTipsPage() {
                     className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]"
                   />
                   <div
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/35 to-transparent"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/65 to-slate-950/15"
                     aria-hidden="true"
                   />
 
                   {/* Bottom editorial caption directly over dark scrim */}
-                  <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
-                    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-copper-light">
+                  <div className="absolute inset-x-0 bottom-0 p-5 sm:p-8">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-copper-light sm:text-xs sm:tracking-[0.2em]">
                       Featured Guide &middot; {featuredTip.category} &middot;{' '}
                       <span className="tabular-nums">{featuredTip.readMinutes} min read</span>
                     </p>
-                    <h2 className="mt-2.5 max-w-2xl font-heading text-2xl font-bold leading-snug text-white sm:text-3xl">
+                    <h2 className="mt-2 max-w-2xl font-heading text-xl font-bold leading-snug text-white sm:mt-2.5 sm:text-3xl">
                       {featuredTip.title}
                     </h2>
-                    <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-slate-200/90">
+                    <p className="mt-2 line-clamp-2 max-w-2xl text-xs leading-relaxed text-slate-200/95 sm:mt-2.5 sm:line-clamp-3 sm:text-sm">
                       {trimWords(featuredTip.body, 22)}
                     </p>
-                    <div className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-white">
+                    <div className="mt-3.5 inline-flex items-center gap-2 text-xs font-semibold text-white sm:mt-4 sm:text-sm">
                       Read Featured Guide
                       <i
                         className="fas fa-arrow-right text-xs transition-transform group-hover:translate-x-1"

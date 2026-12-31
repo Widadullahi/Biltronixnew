@@ -495,164 +495,156 @@ export default function HomePage() {
   return (
     <div className="min-h-screen w-full overflow-x-clip bg-[#f4f7fb] text-slate-900">
       <ScrollProgressBar />
-      <SiteHeader variant="light" />
+      <SiteHeader variant="dark" />
 
-      {/* ── Full-Width Luminous Light Studio Hero & 3D Diagnostic Stage ── */}
+      {/* ── Midnight Obsidian Automotive Showroom Hero & Interactive Studio ── */}
       <section
-        className="glass-ambient-light relative w-full overflow-hidden border-b border-white/80"
+        className="hero-midnight-showroom relative z-0 w-full overflow-hidden border-b border-white/10 text-white"
         aria-label="Biltronix Automotive Repair Center"
       >
-        {/* Slowly drifting soft studio light blooms refracting through frosted glass */}
+        {/* Subtle architectural studio grid & ambient lighting depth */}
         <div
           aria-hidden="true"
-          className="animate-orb-slow pointer-events-none absolute -left-24 -top-24 h-[26rem] w-[26rem] rounded-full bg-sky-300/35 blur-[110px]"
+          className="hero-studio-grid pointer-events-none absolute inset-0 z-0"
         />
         <div
           aria-hidden="true"
-          className="animate-orb-reverse pointer-events-none absolute right-[12%] top-6 h-[24rem] w-[24rem] rounded-full bg-amber-200/45 blur-[105px]"
+          className="animate-orb-slow pointer-events-none absolute -left-24 -top-24 z-0 h-[26rem] w-[26rem] rounded-full bg-blue-600/20 blur-[120px]"
         />
         <div
           aria-hidden="true"
-          className="animate-orb-slow pointer-events-none absolute bottom-0 left-1/3 h-80 w-80 rounded-full bg-indigo-200/35 blur-[115px]"
+          className="animate-orb-reverse pointer-events-none absolute right-[8%] top-8 z-0 h-[24rem] w-[24rem] rounded-full bg-brand-copper/15 blur-[110px]"
         />
 
-        <div className="relative flex w-full flex-col justify-between px-4 py-7 sm:px-6 sm:py-10 lg:min-h-[calc(100vh-72px)] lg:px-10 lg:py-12 xl:px-14 2xl:px-20">
-          <div className="grid flex-1 items-center gap-8 lg:grid-cols-12 lg:gap-10 xl:gap-12">
-            {/* Left Editorial Column placed directly on the page canvas (no box/background) */}
-            <div className="flex flex-col justify-center py-2 lg:col-span-5 lg:pr-4">
+        <div className="relative z-10 flex w-full flex-col justify-between px-4 py-6 sm:px-6 sm:py-9 lg:min-h-[calc(100vh-72px)] lg:px-10 lg:py-12 xl:px-14 2xl:px-20">
+          <div className="grid flex-1 items-center gap-6 sm:gap-8 lg:grid-cols-12 lg:gap-10 xl:gap-12">
+            {/* Left High-Contrast Showroom Headline & Actions */}
+            <div className="flex flex-col justify-center py-1 lg:col-span-5 lg:pr-4">
               <p
                 style={{ animationDelay: '0ms' }}
-                className="animate-hero-rise m-0 mb-3 text-xs font-semibold tracking-wider text-brand-copper-dark"
+                className="animate-hero-rise m-0 mb-2.5 text-xs font-semibold tracking-[0.16em] text-brand-copper-light"
               >
                 Biltronix Automotive Atelier
               </p>
 
               <h1
-                style={{ animationDelay: '70ms' }}
-                className="animate-hero-rise m-0 mb-4 font-heading text-[clamp(2.25rem,4.1vw,4rem)] font-bold leading-[1.03] tracking-tight text-slate-900 [text-wrap:balance]"
+                style={{ animationDelay: '60ms' }}
+                className="animate-hero-rise m-0 mb-3.5 font-heading text-[clamp(2.1rem,4.3vw,4rem)] font-bold leading-[1.04] tracking-tight text-white [text-wrap:balance]"
               >
                 Precision Repairs,{' '}
-                <span className="text-primary">Diagnostics &amp; Electronics</span>
+                <span className="bg-gradient-to-r from-brand-copper-light via-[#f0d8c0] to-brand-copper bg-clip-text text-transparent">
+                  Diagnostics &amp; Electronics
+                </span>
               </h1>
 
               <p
-                style={{ animationDelay: '140ms' }}
-                className="animate-hero-rise m-0 mb-6 max-w-xl text-sm leading-relaxed text-slate-600 sm:text-base"
+                style={{ animationDelay: '120ms' }}
+                className="animate-hero-rise m-0 mb-5 max-w-lg text-sm leading-relaxed text-slate-300 sm:mb-6 sm:text-base"
               >
-                Factory-grade ECU, TCU cloning and programming, mild hybrid &amp; EV battery
-                restoration, ADAS calibration, electrical, engine, suspension, AC repairs, language
-                conversion, inspections, training, and technical consultation.
+                Factory-grade ECU/TCU cloning, hybrid &amp; EV battery restoration, ADAS
+                calibration, and complete mechanical &amp; AC engineering.
               </p>
 
-              {/* Clean typographic starting-rate links directly on page canvas */}
+              {/* Primary & secondary CTAs */}
               <div
-                style={{ animationDelay: '210ms' }}
-                className="animate-hero-rise mb-7 grid grid-cols-2 gap-x-6 gap-y-3 border-y border-slate-300/60 py-4"
-              >
-                {[
-                  { label: 'ECU, TCU Cloning & Programming', rate: '₦150k – ₦200k', subsystem: 'ecu' },
-                  { label: 'Hybrid & EV Battery', rate: 'From ₦250k', subsystem: 'battery' },
-                  { label: 'ADAS Calibration', rate: 'From ₦300k', subsystem: 'adas' },
-                  { label: 'Engine, AC & Electrical', rate: 'From ₦100k', subsystem: 'engine' },
-                ].map((item) => (
-                  <button
-                    key={item.label}
-                    type="button"
-                    onClick={() => handleInspectIn3D(item.subsystem)}
-                    className="group bg-transparent p-0 text-left transition-colors"
-                  >
-                    <p className="m-0 flex items-center gap-1.5 text-xs font-semibold text-slate-900 transition-colors group-hover:text-primary sm:text-[13px]">
-                      <span>{item.label}</span>
-                      <i
-                        className="fas fa-arrow-right text-[9px] text-slate-400 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-brand-copper-dark"
-                        aria-hidden="true"
-                      ></i>
-                    </p>
-                    <p className="m-0 mt-0.5 font-mono text-[11px] font-semibold text-brand-copper-dark tabular-nums">
-                      {item.rate}
-                    </p>
-                  </button>
-                ))}
-              </div>
-
-              {/* Primary & secondary actions directly on canvas */}
-              <div
-                style={{ animationDelay: '280ms' }}
-                className="animate-hero-rise flex flex-wrap items-center gap-3"
+                style={{ animationDelay: '180ms' }}
+                className="animate-hero-rise mb-5 flex flex-wrap items-center gap-3 sm:mb-7"
               >
                 <a
                   href={GOOGLE_BOOKING_FORM_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-shimmer inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-bold text-white no-underline shadow-[0_14px_30px_rgba(0,31,63,0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary-light hover:shadow-[0_18px_36px_rgba(0,31,63,0.28)] active:scale-[0.98] sm:px-7 whitespace-nowrap"
+                  className="btn-shimmer inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-brand-copper px-6 py-3 text-sm font-bold text-slate-950 no-underline shadow-[0_14px_34px_rgba(207,167,138,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-copper-light hover:shadow-[0_18px_40px_rgba(207,167,138,0.36)] active:scale-[0.98] sm:px-7 whitespace-nowrap"
                 >
                   Book a Repair
                   <i className="fas fa-arrow-right text-xs" aria-hidden="true"></i>
                 </a>
                 <a
                   href="#repairs"
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-slate-300/90 bg-transparent px-5 py-3 text-sm font-semibold text-slate-900 no-underline transition-all hover:border-primary hover:text-primary active:scale-[0.98] whitespace-nowrap"
+                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/5 px-5 py-3 text-sm font-semibold text-white no-underline backdrop-blur-md transition-all hover:border-brand-copper/60 hover:bg-white/10 active:scale-[0.98] whitespace-nowrap"
                 >
                   All 11 Services
-                  <i className="fas fa-arrow-down text-xs" aria-hidden="true"></i>
-                </a>
-                <a
-                  href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-                    'Hello Biltronix Service Desk, I would like a consultation or repair quote for my vehicle.'
-                  )}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex min-h-[44px] items-center gap-2 px-2 py-2 text-sm font-semibold text-slate-700 no-underline transition-colors hover:text-primary whitespace-nowrap"
-                >
-                  <i className="fab fa-whatsapp text-base text-emerald-600" aria-hidden="true"></i>
-                  WhatsApp
+                  <i className="fas fa-arrow-down text-xs text-brand-copper-light" aria-hidden="true"></i>
                 </a>
               </div>
 
-              {/* Clean workshop hours & direct call strip */}
+              {/* Sleek dark-glass quick-inspect specialty tiles */}
               <div
-                style={{ animationDelay: '340ms' }}
-                className="animate-hero-rise mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-slate-600"
+                style={{ animationDelay: '240ms' }}
+                className="animate-hero-rise grid grid-cols-2 gap-2.5 sm:gap-3"
+              >
+                {[
+                  { label: 'ECU / TCU Cloning', rate: '₦150k – ₦200k', subsystem: 'ecu' },
+                  { label: 'Hybrid & EV Battery', rate: 'From ₦250k', subsystem: 'battery' },
+                  { label: 'ADAS Calibration', rate: 'From ₦300k', subsystem: 'adas' },
+                  { label: 'Engine, AC & Elect.', rate: 'From ₦100k', subsystem: 'engine' },
+                ].map((item) => (
+                  <button
+                    key={item.label}
+                    type="button"
+                    onClick={() => handleInspectIn3D(item.subsystem)}
+                    className="group rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-left backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-copper/50 hover:bg-white/10 active:scale-[0.98]"
+                  >
+                    <p className="m-0 flex items-center justify-between gap-1.5 text-xs font-semibold text-white sm:text-[13px]">
+                      <span className="truncate">{item.label}</span>
+                      <i
+                        className="fas fa-arrow-right shrink-0 text-[9px] text-brand-copper-light transition-transform duration-200 group-hover:translate-x-0.5"
+                        aria-hidden="true"
+                      ></i>
+                    </p>
+                    <p className="m-0 mt-0.5 font-mono text-[11px] font-medium text-slate-300 tabular-nums">
+                      {item.rate}
+                    </p>
+                  </button>
+                ))}
+              </div>
+
+              {/* Compact workshop hours & direct phone line */}
+              <div
+                style={{ animationDelay: '300ms' }}
+                className="animate-hero-rise mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-400"
               >
                 <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
-                  <i className="far fa-clock text-brand-copper-dark" aria-hidden="true"></i>
+                  <i className="far fa-clock text-brand-copper" aria-hidden="true"></i>
                   Mon – Sat, 9 AM – 6 PM
                 </span>
                 <a
                   href="tel:+2347060882711"
-                  className="inline-flex items-center gap-1.5 font-mono font-semibold text-slate-900 no-underline transition-colors hover:text-primary whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 font-mono font-semibold text-slate-200 no-underline transition-colors hover:text-brand-copper-light whitespace-nowrap"
                 >
-                  <i className="fas fa-phone-alt text-brand-copper-dark" aria-hidden="true"></i>
+                  <i className="fas fa-phone-alt text-brand-copper" aria-hidden="true"></i>
                   +234 706 088 2711
                 </a>
               </div>
             </div>
 
-            {/* Right Expansive Interactive Studio Stage */}
+            {/* Right Framed Interactive Showroom Studio Stage */}
             <div
               ref={hero3DRef}
-              style={{ animationDelay: '150ms' }}
+              style={{ animationDelay: '140ms' }}
               className="animate-hero-rise lg:col-span-7"
             >
-              <DiagnosticCar3D focusRequest={focus3DRequest} />
+              <div className="rounded-[1.15rem] border border-white/15 bg-white/5 p-1.5 shadow-[0_32px_80px_rgba(0,0,0,0.55)] backdrop-blur-sm sm:p-2">
+                <DiagnosticCar3D focusRequest={focus3DRequest} />
+              </div>
             </div>
           </div>
 
-          {/* Full-Width 4-Column Frosted Glass Proof Strip with Animated Counters */}
-          <div className="mt-8 grid grid-cols-2 gap-3.5 sm:mt-10 sm:gap-5 lg:grid-cols-4">
+          {/* Full-Width 4-Column Dark Glass Proof Strip */}
+          <div className="mt-7 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-5 lg:grid-cols-4">
             {workshopMetrics.map((metric, idx) => (
               <div
                 key={metric.label}
-                style={{ animationDelay: `${280 + idx * 75}ms` }}
-                className="glass-surface-light animate-hero-rise rounded-2xl px-5 py-4 transition-all duration-300 hover:-translate-y-1 hover:border-brand-copper/50 hover:shadow-[0_22px_45px_rgba(0,31,63,0.09)]"
+                style={{ animationDelay: `${260 + idx * 70}ms` }}
+                className="animate-hero-rise rounded-2xl border border-white/10 bg-white/5 px-4 py-3.5 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-brand-copper/45 hover:bg-white/10 sm:px-5 sm:py-4"
               >
-                <p className="m-0 font-mono text-2xl font-bold text-primary tabular-nums sm:text-3xl">
+                <p className="m-0 font-mono text-2xl font-bold text-white tabular-nums sm:text-3xl">
                   <AnimatedMetricValue value={metric.value} />
                 </p>
-                <p className="m-0 mt-1 text-xs font-semibold text-slate-900 sm:text-sm">
+                <p className="m-0 mt-1 text-xs font-semibold text-brand-copper-light sm:text-sm">
                   {metric.label}
                 </p>
-                <p className="m-0 mt-0.5 text-[11px] text-slate-500 sm:text-xs">{metric.detail}</p>
+                <p className="m-0 mt-0.5 text-[11px] text-slate-400 sm:text-xs">{metric.detail}</p>
               </div>
             ))}
           </div>

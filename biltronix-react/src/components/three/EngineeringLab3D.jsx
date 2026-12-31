@@ -245,7 +245,7 @@ export default function EngineeringLab3D({ onBookService }) {
               />
 
               {/* Quiet Top-Left Chapter Label */}
-              <div className="pointer-events-none absolute left-4 top-4 z-10 flex items-center gap-2.5 rounded-xl border border-white/85 bg-white/88 px-3.5 py-2 shadow-sm backdrop-blur-md">
+              <div className="pointer-events-none absolute left-4 top-4 z-10 flex items-center gap-2.5 rounded-xl border border-white/85 bg-white/95 px-3.5 py-2 shadow-sm backdrop-blur-md">
                 <span className="font-mono text-xs font-bold text-brand-copper-dark tabular-nums">
                   {activeChapter.step}
                 </span>
@@ -256,7 +256,7 @@ export default function EngineeringLab3D({ onBookService }) {
               </div>
 
               {/* Frosted Glass Bottom Control Dock */}
-              <div className="absolute bottom-4 left-4 right-4 z-10 rounded-2xl border border-white/85 bg-white/88 p-3.5 shadow-[0_18px_40px_rgba(15,23,42,0.16)] backdrop-blur-xl">
+              <div className="absolute bottom-4 left-4 right-4 z-10 rounded-2xl border border-white/85 bg-white/95 p-3.5 shadow-[0_18px_40px_rgba(15,23,42,0.16)] backdrop-blur-xl">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   {/* Chapter Selector Tabs */}
                   <div className="flex items-center gap-1.5 overflow-x-auto">

@@ -951,7 +951,7 @@ export default function SalesPage() {
                   className="glass-surface-light relative overflow-hidden rounded-[1.5rem] shadow-[0_28px_68px_rgba(0,31,63,0.14)] will-change-transform"
                 >
                   {/* Main 16:10 / 16:9 Photorealistic Showroom Stage */}
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-900 sm:aspect-[16/9]">
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-900 sm:aspect-[16/9]">
                     {SHOWROOM_SLIDES.map((slide, idx) => (
                       <img
                         key={slide.id}
@@ -976,7 +976,7 @@ export default function SalesPage() {
                     {/* Measured bottom contrast scrim for legibility */}
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-slate-950/75 via-slate-950/15 to-transparent"
+                      className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-slate-950/90 via-slate-950/45 to-transparent"
                     />
 
                     {/* Top-right pause/play & slide index */}
