@@ -53,7 +53,7 @@ const ROUTE_SEO = {
     keywords:
       'pre-purchase car inspection Nigeria, vehicle inspection PDF report, NHTSA VIN decoder inspection app, auto inspector portal, used car verification Lagos Abuja',
     robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
-    ogImage: '/prepurchase-inspection.jpg',
+    ogImage: '/images/hero-repair-workshop.jpg',
     ogImageAlt: 'Biltronix Pre-Purchase Vehicle Inspection Portal and Digital PDF Reporting',
     breadcrumb: [
       { name: 'Home', path: '/' },
@@ -66,7 +66,7 @@ const ROUTE_SEO = {
       'Authenticated inspector workspace for recording vehicle inspections, NHTSA VIN comparisons, and exporting signed PDF reports.',
     keywords: 'Biltronix inspector dashboard',
     robots: 'noindex, nofollow, noarchive',
-    ogImage: '/prepurchase-inspection.jpg',
+    ogImage: '/images/hero-repair-workshop.jpg',
     ogImageAlt: 'Biltronix Inspector Dashboard',
     breadcrumb: [
       { name: 'Home', path: '/' },

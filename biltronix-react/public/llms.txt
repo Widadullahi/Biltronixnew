@@ -3,12 +3,13 @@
 > Factory-grade automotive diagnostics, ECU/TCU cloning, Mild Hybrid & EV battery restoration, ADAS calibration, certified vehicle sales, VIN-matched OEM parts, and digital pre-purchase inspections in Nigeria.
 
 ## Primary Pages
-- Home & Workshop Services (`/`)
-- Certified Vehicles & OEM Parts Store (`/sales`)
-- Pre-Purchase Inspection Portal (`/inspection-app`)
-- Car Maintenance Tips & Technical Guides (`/car-tips`)
+- [Home & Workshop Services](https://biltronix.com.ng/): Full catalog of 11 specialized repair, calibration, and technical divisions with starting NGN rates and interactive estimate builder.
+- [Certified Vehicles & OEM Parts Store](https://biltronix.com.ng/sales): 150-point inspected luxury vehicles with downloadable diagnostic scan report PDFs, VIN-matched OEM car parts, and plug-and-play cabin upgrades.
+- [Pre-Purchase Inspection Portal](https://biltronix.com.ng/inspection-app): 30-checkpoint vehicle inspection system with NHTSA factory VIN decoding vs. physical vehicle comparison, photo evidence, and signed downloadable PDF reports.
+- [Car Maintenance Tips & Technical Guides](https://biltronix.com.ng/car-tips): Workshop-authored maintenance, engine care, hybrid battery, and buying guides.
 
 ## Contact & Operating Hours
+- Website: https://biltronix.com.ng/
 - Email: biltronixtech@gmail.com
 - Phone / WhatsApp: +2347060882711 (https://wa.me/2347060882711)
 - Workshop Hours: Monday – Saturday, 9:00 AM – 6:00 PM WAT

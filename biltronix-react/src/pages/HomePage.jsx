@@ -4,11 +4,47 @@ import SiteHeader from '../components/layout/SiteHeader.jsx';
 import FloatingWhatsApp from '../components/static/FloatingWhatsApp.jsx';
 import DiagnosticCar3D from '../components/three/DiagnosticCar3D.jsx';
 import InteractiveServicesSection from '../components/static/InteractiveServicesSection.jsx';
+import IntroPreloader from '../components/static/IntroPreloader.jsx';
 import {
   BUSINESS_EMAIL,
   GOOGLE_BOOKING_FORM_URL,
   WHATSAPP_NUMBER,
 } from '../lib/contactConfig.js';
+
+const heroSlides = [
+  {
+    num: '01',
+    label: 'Diagnostics',
+    shortLabel: 'Scan',
+    image: '/images/hero-repair-workshop.jpg',
+    alt: 'Master technician scanning a Mercedes-Benz sedan on a workshop lift',
+    position: '62% 45%',
+  },
+  {
+    num: '02',
+    label: 'ECU / TCU',
+    shortLabel: 'ECU',
+    image: '/studio/ecu-bench.jpg',
+    alt: 'Precision ECU and TCU bench cloning and programming workstation',
+    position: '50% 50%',
+  },
+  {
+    num: '03',
+    label: 'ADAS',
+    shortLabel: 'ADAS',
+    image: '/studio/adas-calibration.jpg',
+    alt: 'Laser-aligned ADAS forward radar and camera calibration bay',
+    position: '50% 48%',
+  },
+  {
+    num: '04',
+    label: 'Hybrid & EV',
+    shortLabel: 'EV',
+    image: '/studio/ev-battery.jpg',
+    alt: 'Mild Hybrid and EV high-voltage battery pack restoration bay',
+    position: '50% 52%',
+  },
+];
 
 const workshopMetrics = [
   { value: '4,200+', label: 'Repairs & Calibrations', detail: 'German, Japanese, EV & luxury models' },
@@ -478,6 +514,19 @@ export default function HomePage() {
   const bookingSectionRef = useRef(null);
 
   const [focus3DRequest, setFocus3DRequest] = useState(null);
+  const [heroSlideIdx, setHeroSlideIdx] = useState(0);
+
+  useEffect(() => {
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return undefined;
+
+    const timer = window.setInterval(() => {
+      setHeroSlideIdx((prev) => (prev + 1) % heroSlides.length);
+    }, 4800);
+    return () => window.clearInterval(timer);
+  }, []);
 
   useEffect(() => {
     if (location.hash === '#book-repair' && bookingSectionRef.current) {
@@ -494,170 +543,208 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen w-full overflow-x-clip bg-[#f4f7fb] text-slate-900">
+      <IntroPreloader />
       <ScrollProgressBar />
       <SiteHeader variant="dark" />
 
-      {/* ── Midnight Obsidian Automotive Showroom Hero & Interactive Studio ── */}
+      {/* ── Full-Bleed Cinematic Show-Don't-Tell Hero ── */}
       <section
-        className="hero-midnight-showroom relative z-0 w-full overflow-hidden border-b border-white/10 text-white"
+        className="relative z-0 flex min-h-[72svh] w-full flex-col justify-end overflow-hidden bg-[#050b16] text-white sm:min-h-[78svh] lg:min-h-[calc(100svh-72px)]"
         aria-label="Biltronix Automotive Repair Center"
       >
-        {/* Subtle architectural studio grid & ambient lighting depth */}
-        <div
-          aria-hidden="true"
-          className="hero-studio-grid pointer-events-none absolute inset-0 z-0"
-        />
-        <div
-          aria-hidden="true"
-          className="animate-orb-slow pointer-events-none absolute -left-24 -top-24 z-0 h-[26rem] w-[26rem] rounded-full bg-blue-600/20 blur-[120px]"
-        />
-        <div
-          aria-hidden="true"
-          className="animate-orb-reverse pointer-events-none absolute right-[8%] top-8 z-0 h-[24rem] w-[24rem] rounded-full bg-brand-copper/15 blur-[110px]"
-        />
-
-        <div className="relative z-10 flex w-full flex-col justify-between px-4 py-6 sm:px-6 sm:py-9 lg:min-h-[calc(100vh-72px)] lg:px-10 lg:py-12 xl:px-14 2xl:px-20">
-          <div className="grid flex-1 items-center gap-6 sm:gap-8 lg:grid-cols-12 lg:gap-10 xl:gap-12">
-            {/* Left High-Contrast Showroom Headline & Actions */}
-            <div className="flex min-w-0 flex-col justify-center py-1 lg:col-span-5 lg:pr-4">
-              <p
-                style={{ animationDelay: '0ms' }}
-                className="animate-hero-rise m-0 mb-2.5 text-xs font-semibold tracking-[0.16em] text-brand-copper-light"
-              >
-                Biltronix Automotive Atelier
-              </p>
-
-              <h1
-                style={{ animationDelay: '60ms' }}
-                className="animate-hero-rise m-0 mb-3.5 font-heading text-[clamp(1.9rem,4.3vw,4rem)] font-bold leading-[1.06] tracking-tight text-white [text-wrap:balance]"
-              >
-                Precision Repairs,{' '}
-                <span className="bg-gradient-to-r from-brand-copper-light via-[#f0d8c0] to-brand-copper bg-clip-text text-transparent">
-                  Diagnostics &amp; Electronics
-                </span>
-              </h1>
-
-              <p
-                style={{ animationDelay: '120ms' }}
-                className="animate-hero-rise m-0 mb-5 max-w-lg text-sm leading-relaxed text-slate-300 sm:mb-6 sm:text-base"
-              >
-                Factory-grade ECU/TCU cloning, hybrid &amp; EV battery restoration, ADAS
-                calibration, and complete mechanical &amp; AC engineering.
-              </p>
-
-              {/* Primary & secondary CTAs */}
-              <div
-                style={{ animationDelay: '180ms' }}
-                className="animate-hero-rise mb-5 flex flex-wrap items-center gap-3 sm:mb-7"
-              >
-                <a
-                  href={GOOGLE_BOOKING_FORM_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-shimmer inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-brand-copper px-6 py-3 text-sm font-bold text-slate-950 no-underline shadow-[0_14px_34px_rgba(207,167,138,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-copper-light hover:shadow-[0_18px_40px_rgba(207,167,138,0.36)] active:scale-[0.98] sm:px-7 whitespace-nowrap"
-                >
-                  Book a Repair
-                  <i className="fas fa-arrow-right text-xs" aria-hidden="true"></i>
-                </a>
-                <a
-                  href="#repairs"
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/5 px-5 py-3 text-sm font-semibold text-white no-underline backdrop-blur-md transition-all hover:border-brand-copper/60 hover:bg-white/10 active:scale-[0.98] whitespace-nowrap"
-                >
-                  All 11 Services
-                  <i className="fas fa-arrow-down text-xs text-brand-copper-light" aria-hidden="true"></i>
-                </a>
-              </div>
-
-              {/* Sleek dark-glass quick-inspect specialty tiles */}
-              <div
-                style={{ animationDelay: '240ms' }}
-                className="animate-hero-rise grid grid-cols-2 gap-2.5 sm:gap-3"
-              >
-                {[
-                  { label: 'ECU / TCU Cloning', rate: '₦150k – ₦200k', subsystem: 'ecu' },
-                  { label: 'Hybrid & EV Battery', rate: 'From ₦250k', subsystem: 'battery' },
-                  { label: 'ADAS Calibration', rate: 'From ₦300k', subsystem: 'adas' },
-                  { label: 'Engine, AC & Elect.', rate: 'From ₦100k', subsystem: 'engine' },
-                ].map((item) => (
-                  <button
-                    key={item.label}
-                    type="button"
-                    onClick={() => handleInspectIn3D(item.subsystem)}
-                    className="group min-w-0 rounded-xl border border-white/10 bg-white/5 px-3 py-2.5 text-left backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-copper/50 hover:bg-white/10 active:scale-[0.98] sm:px-3.5"
-                  >
-                    <p className="m-0 flex min-w-0 items-center justify-between gap-1.5 text-xs font-semibold text-white sm:text-[13px]">
-                      <span className="truncate">{item.label}</span>
-                      <i
-                        className="fas fa-arrow-right shrink-0 text-[9px] text-brand-copper-light transition-transform duration-200 group-hover:translate-x-0.5"
-                        aria-hidden="true"
-                      ></i>
-                    </p>
-                    <p className="m-0 mt-0.5 font-mono text-[11px] font-medium text-slate-300 tabular-nums">
-                      {item.rate}
-                    </p>
-                  </button>
-                ))}
-              </div>
-
-              {/* Compact workshop hours & direct phone line */}
-              <div
-                style={{ animationDelay: '300ms' }}
-                className="animate-hero-rise mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-400"
-              >
-                <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
-                  <i className="far fa-clock text-brand-copper" aria-hidden="true"></i>
-                  Mon – Sat, 9 AM – 6 PM
-                </span>
-                <a
-                  href="tel:+2347060882711"
-                  className="inline-flex items-center gap-1.5 font-mono font-semibold text-slate-200 no-underline transition-colors hover:text-brand-copper-light whitespace-nowrap"
-                >
-                  <i className="fas fa-phone-alt text-brand-copper" aria-hidden="true"></i>
-                  +234 706 088 2711
-                </a>
-              </div>
-            </div>
-
-            {/* Right Framed Interactive Showroom Studio Stage */}
+        {/* Crossfading Full-Bleed Workshop Photography with Ken Burns drift */}
+        {heroSlides.map((slide, idx) => {
+          const isActive = idx === heroSlideIdx;
+          return (
             <div
-              ref={hero3DRef}
-              style={{ animationDelay: '140ms' }}
-              className="animate-hero-rise min-w-0 lg:col-span-7"
+              key={slide.num}
+              aria-hidden={!isActive}
+              className={`absolute inset-0 transition-opacity duration-1000 ease-out ${
+                isActive ? 'z-[1] opacity-100' : 'pointer-events-none z-0 opacity-0'
+              }`}
             >
-              <div className="rounded-[1.15rem] border border-white/15 bg-white/5 p-1.5 shadow-[0_32px_80px_rgba(0,0,0,0.55)] backdrop-blur-sm sm:p-2">
-                <DiagnosticCar3D focusRequest={focus3DRequest} />
-              </div>
+              <img
+                src={slide.image}
+                alt={slide.alt}
+                referrerPolicy="no-referrer"
+                className={`h-full w-full object-cover ${isActive ? 'animate-ken-burns' : ''}`}
+                style={{ objectPosition: slide.position }}
+              />
+            </div>
+          );
+        })}
+
+        {/* Cinematic Dark Scrim for High-Contrast Typography */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-t from-[#050b16] via-[#050b16]/45 to-[#050b16]/45"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-r from-[#050b16]/90 via-[#050b16]/40 to-transparent"
+        />
+
+        {/* Subtle Diagnostic Viewfinder Corner Marks */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-4 z-[3] sm:inset-7 lg:inset-10">
+          <span className="absolute left-0 top-0 h-5 w-5 border-l border-t border-white/35" />
+          <span className="absolute right-0 top-0 h-5 w-5 border-r border-t border-white/35" />
+          <span className="absolute bottom-0 left-0 h-5 w-5 border-b border-l border-white/35" />
+          <span className="absolute bottom-0 right-0 h-5 w-5 border-b border-r border-white/35" />
+        </div>
+
+        {/* Minimalist Unmistakable Hero Content */}
+        <div className="relative z-10 flex w-full flex-col justify-end gap-7 px-5 pb-11 pt-24 sm:px-8 sm:pb-14 lg:flex-row lg:items-end lg:justify-between lg:px-12 lg:pb-16 xl:px-16 2xl:px-20">
+          <div className="min-w-0 max-w-2xl">
+            <h1 className="animate-hero-rise m-0 font-heading text-[clamp(2.75rem,7.5vw,5.75rem)] font-bold leading-[0.96] tracking-tight text-white">
+              Diagnostics<span className="text-brand-copper">.</span>
+              <br />
+              Perfected<span className="text-brand-copper">.</span>
+            </h1>
+
+            <div
+              style={{ animationDelay: '100ms' }}
+              className="animate-hero-rise mt-6 flex flex-wrap items-center gap-4 sm:mt-8"
+            >
+              <a
+                href={GOOGLE_BOOKING_FORM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-shimmer inline-flex min-h-[50px] items-center justify-center gap-2.5 rounded-xl bg-brand-copper px-7 py-3 text-sm font-bold text-slate-950 no-underline shadow-[0_14px_34px_rgba(207,167,138,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-copper-light active:scale-[0.98] whitespace-nowrap"
+              >
+                Book a Repair
+                <i className="fas fa-arrow-right text-xs" aria-hidden="true"></i>
+              </a>
+              <a
+                href="#repairs"
+                className="inline-flex min-h-[50px] items-center justify-center gap-2 px-2 py-3 text-sm font-semibold text-white/90 no-underline transition-colors hover:text-brand-copper-light whitespace-nowrap"
+              >
+                Explore Services
+                <i className="fas fa-arrow-down text-xs text-brand-copper" aria-hidden="true"></i>
+              </a>
             </div>
           </div>
 
-          {/* Full-Width 4-Column Dark Glass Proof Strip */}
-          <div className="mt-7 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-5 lg:grid-cols-4">
-            {workshopMetrics.map((metric, idx) => (
-              <div
-                key={metric.label}
-                style={{ animationDelay: `${260 + idx * 70}ms` }}
-                className="animate-hero-rise rounded-2xl border border-white/10 bg-white/5 px-4 py-3.5 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-brand-copper/45 hover:bg-white/10 sm:px-5 sm:py-4"
-              >
-                <p className="m-0 font-mono text-2xl font-bold text-white tabular-nums sm:text-3xl">
-                  <AnimatedMetricValue value={metric.value} />
-                </p>
-                <p className="m-0 mt-1 text-xs font-semibold text-brand-copper-light sm:text-sm">
-                  {metric.label}
-                </p>
-                <p className="m-0 mt-0.5 text-[11px] text-slate-400 sm:text-xs">{metric.detail}</p>
-              </div>
-            ))}
+          {/* Minimal Single-Row Bay Frame Switcher */}
+          <div
+            className="grid w-full grid-cols-4 gap-3 sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:gap-5"
+            role="tablist"
+            aria-label="Workshop showcase frames"
+          >
+            {heroSlides.map((slide, idx) => {
+              const isActive = idx === heroSlideIdx;
+              return (
+                <button
+                  key={slide.num}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setHeroSlideIdx(idx)}
+                  className="group flex min-h-[44px] min-w-0 flex-col items-start justify-end gap-1.5 bg-transparent p-0 pb-1 text-left transition-opacity"
+                >
+                  <span
+                    className={`truncate font-mono text-[11px] font-semibold tracking-wider tabular-nums transition-colors ${
+                      isActive ? 'text-white' : 'text-white/55 group-hover:text-white/85'
+                    }`}
+                  >
+                    {slide.num}{' '}
+                    <span className="sm:hidden">{slide.shortLabel}</span>
+                    <span className="hidden sm:inline">{slide.label}</span>
+                  </span>
+                  <span
+                    className={`block h-[2px] w-full rounded-full transition-colors sm:w-16 ${
+                      isActive ? 'bg-brand-copper' : 'bg-white/25 group-hover:bg-white/45'
+                    }`}
+                  />
+                </button>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      <main className="glass-ambient-light relative w-full space-y-20 pb-16 lg:space-y-24 lg:pb-20">
+      {/* ── Immediate Edge-to-Edge Car Brand Marquee (Authentic Full-Detail OEM Marks) ── */}
+      <section
+        aria-label="Vehicle brands we diagnose and repair"
+        className="relative w-full overflow-hidden border-b border-slate-200/80 bg-white py-4 sm:py-5"
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-white to-transparent sm:w-24"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-white to-transparent sm:w-24"
+        />
+
+        <div className="brand-marquee-track items-center gap-10 px-4 sm:gap-14">
+          {[...servicedBrands, ...servicedBrands].map((brand, idx) => (
+            <div
+              key={`${brand.name}-${idx}`}
+              className="flex shrink-0 items-center justify-center py-0.5"
+              title={brand.name}
+            >
+              <img
+                src={brand.src}
+                alt={brand.name}
+                referrerPolicy="no-referrer"
+                loading="eager"
+                className="marquee-logo-light h-8 w-auto object-contain sm:h-9"
+              />
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <main className="glass-ambient-light relative w-full space-y-16 pb-16 lg:space-y-24 lg:pb-20">
         {/* ── Full-Width Step-by-Step Interactive Services & Starting Rates Showcase (ALL 11 SERVICES) ── */}
         <InteractiveServicesSection
           services={repairServices}
           categories={serviceCategories}
           onInspect3D={handleInspectIn3D}
         />
+
+        {/* ── Interactive Vehicle Anatomy Studio & Workshop Proof Numbers ── */}
+        <section
+          className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-20"
+          aria-label="Interactive diagnostic vehicle studio"
+        >
+          <div className="overflow-hidden rounded-3xl border border-white/10 bg-[#060d1b] p-4 text-white shadow-[0_28px_70px_rgba(5,11,22,0.28)] sm:p-6 lg:p-8">
+            <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <p className="m-0 mb-1 text-xs font-semibold tracking-[0.14em] text-brand-copper-light">
+                  Interactive Vehicle Bay
+                </p>
+                <h2 className="m-0 font-heading text-2xl font-bold text-white sm:text-3xl">
+                  Tap Any System to Inspect
+                </h2>
+              </div>
+              <p className="m-0 text-xs text-slate-400">
+                ECU/TCU · Hybrid &amp; EV · ADAS · Engine · Cockpit
+              </p>
+            </div>
+
+            <div ref={hero3DRef}>
+              <DiagnosticCar3D focusRequest={focus3DRequest} />
+            </div>
+
+            <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+              {workshopMetrics.map((metric) => (
+                <div
+                  key={metric.label}
+                  className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3.5 sm:px-5 sm:py-4"
+                >
+                  <p className="m-0 font-mono text-2xl font-bold text-white tabular-nums sm:text-3xl">
+                    <AnimatedMetricValue value={metric.value} />
+                  </p>
+                  <p className="m-0 mt-1 text-xs font-semibold text-brand-copper-light sm:text-sm">
+                    {metric.label}
+                  </p>
+                  <p className="m-0 mt-0.5 text-[11px] text-slate-400 sm:text-xs">{metric.detail}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
 
         {/* ── Full-Width Quick Symptom Triage Strip ── */}
         <section
@@ -753,47 +840,6 @@ export default function HomePage() {
                   </div>
                 </ScrollReveal>
               ))}
-            </div>
-          </div>
-
-          {/* Full-Bleed Animated Marques Marquee */}
-          <div className="relative mt-14 border-t border-slate-200/75 pt-10">
-            <div className="mb-6 flex w-full flex-col gap-1 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-10 xl:px-14 2xl:px-20">
-              <p className="m-0 text-sm font-semibold text-slate-900">
-                Makes &amp; Marques We Diagnose, Program and Repair
-              </p>
-              <p className="m-0 text-xs text-slate-500">
-                OEM diagnostic &amp; calibration tools for German, Japanese, British, Korean, Chinese &amp; US vehicles
-              </p>
-            </div>
-
-            <div className="relative w-full overflow-hidden py-2">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-[#f8fafd] to-transparent sm:w-24"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-[#f8fafd] to-transparent sm:w-24"
-              />
-
-              <div className="brand-marquee-track items-center gap-10 px-4 sm:gap-14">
-                {[...servicedBrands, ...servicedBrands].map((brand, idx) => (
-                  <div
-                    key={`${brand.name}-${idx}`}
-                    className="flex shrink-0 items-center justify-center bg-transparent py-2"
-                    title={brand.name}
-                  >
-                    <img
-                      src={brand.src}
-                      alt={brand.name}
-                      referrerPolicy="no-referrer"
-                      loading="lazy"
-                      className="h-10 w-auto bg-transparent object-contain opacity-90 transition-all duration-300 hover:scale-110 hover:opacity-100 sm:h-11"
-                    />
-                  </div>
-                ))}
-              </div>
             </div>
           </div>
         </section>
@@ -981,6 +1027,8 @@ export default function HomePage() {
                 copy: 'Conduct structured pre-purchase and post-repair vehicle audits with photo evidence, digital signatures, and instant PDF reports.',
                 to: '/inspection-app',
                 cta: 'Open Inspection Portal',
+                image: '/images/hero-repair-workshop.jpg',
+                imageAlt: 'Technician performing a digital diagnostic vehicle inspection with a tablet',
               },
               {
                 kicker: 'OEM Components & Verified Vehicles',
@@ -988,6 +1036,8 @@ export default function HomePage() {
                 copy: 'Order genuine brake kits, synthetic oils, batteries, filters, and browse our workshop-inspected vehicles ready for delivery.',
                 to: '/sales',
                 cta: 'Browse Parts & Vehicles',
+                image: '/studio/store-showroom.jpg',
+                imageAlt: 'Modern luxury vehicle showroom showcasing verified SUVs and sedans',
               },
               {
                 kicker: 'Workshop Advisories · Fault Prevention',
@@ -995,30 +1045,47 @@ export default function HomePage() {
                 copy: 'Practical guides from our master technicians on preventing costly ECU, electrical, hybrid battery, engine, and AC faults.',
                 to: '/car-tips',
                 cta: 'Read Maintenance Tips',
+                image: '/studio/store-motor-oil.jpg',
+                imageAlt: 'Synthetic motor oil and OEM oil filter for routine vehicle maintenance',
               },
             ].map((card, idx) => (
               <ScrollReveal key={card.title} delay={idx * 90}>
-                <div className="glass-surface-light card-3d-lift group flex h-full flex-col justify-between rounded-2xl p-6 hover:border-brand-copper/50">
-                  <div>
-                    <p className="m-0 mb-2 font-mono text-xs font-semibold text-brand-copper-dark">
-                      {card.kicker}
-                    </p>
-                    <h3 className="m-0 mb-2 font-heading text-xl font-bold text-slate-900 transition-colors group-hover:text-primary">
-                      {card.title}
-                    </h3>
-                    <p className="m-0 text-sm leading-relaxed text-slate-600">{card.copy}</p>
-                  </div>
-                  <Link
-                    to={card.to}
-                    className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary no-underline transition-colors hover:text-brand-copper-dark"
-                  >
-                    {card.cta}
-                    <i
-                      className="fas fa-arrow-right text-xs transition-transform duration-200 group-hover:translate-x-1"
+                <Link
+                  to={card.to}
+                  className="glass-surface-light card-3d-lift group flex h-full flex-col overflow-hidden rounded-2xl text-inherit no-underline hover:border-brand-copper/50"
+                >
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-900">
+                    <img
+                      src={card.image}
+                      alt={card.imageAlt}
+                      loading="lazy"
+                      referrerPolicy="no-referrer"
+                      className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                    />
+                    <div
                       aria-hidden="true"
-                    ></i>
-                  </Link>
-                </div>
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/30 via-transparent to-transparent"
+                    />
+                  </div>
+                  <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
+                    <div>
+                      <p className="m-0 mb-2 font-mono text-xs font-semibold text-brand-copper-dark">
+                        {card.kicker}
+                      </p>
+                      <h3 className="m-0 mb-2 font-heading text-xl font-bold text-slate-900 transition-colors group-hover:text-primary">
+                        {card.title}
+                      </h3>
+                      <p className="m-0 text-sm leading-relaxed text-slate-600">{card.copy}</p>
+                    </div>
+                    <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary transition-colors group-hover:text-brand-copper-dark">
+                      {card.cta}
+                      <i
+                        className="fas fa-arrow-right text-xs transition-transform duration-200 group-hover:translate-x-1"
+                        aria-hidden="true"
+                      ></i>
+                    </span>
+                  </div>
+                </Link>
               </ScrollReveal>
             ))}
           </div>

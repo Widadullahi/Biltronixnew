@@ -6,3 +6,5 @@ Allow: /inspection-app
 Disallow: /admin
 Disallow: /inspection-app/dashboard
 Disallow: /api/
+
+Sitemap: https://biltronix.com.ng/sitemap.xml

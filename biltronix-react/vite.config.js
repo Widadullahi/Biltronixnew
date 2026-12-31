@@ -40,7 +40,7 @@ function buildStaticSitemapXml(origin) {
       changefreq: 'weekly',
       priority: '0.85',
       images: [
-        { loc: `${origin}/prepurchase-inspection.jpg`, title: 'Pre-Purchase Vehicle Inspection & PDF Reporting Portal' },
+        { loc: `${origin}/images/hero-repair-workshop.jpg`, title: 'Pre-Purchase Vehicle Inspection & PDF Reporting Portal' },
       ],
     },
     {
@@ -49,6 +49,7 @@ function buildStaticSitemapXml(origin) {
       priority: '0.8',
       images: [
         { loc: `${origin}/studio/engine-bay.jpg`, title: 'Automotive Maintenance Tips & Technical Guides' },
+        { loc: `${origin}/studio/store-motor-oil.jpg`, title: 'Routine Oil, Filter & Vehicle Care Guides' },
       ],
     },
   ];
@@ -83,8 +84,10 @@ function buildStaticSitemapXml(origin) {
 }
 
 function cloudflareSeoPlugin() {
-  const rawSiteUrl = String(process.env.VITE_SITE_URL || process.env.APP_URL || '').trim().replace(/\/+$/, '');
-  const siteUrl = /^https?:\/\//i.test(rawSiteUrl) ? rawSiteUrl : '';
+  const DEFAULT_SITE_URL = 'https://biltronix.com.ng';
+  const envUrl = String(process.env.VITE_SITE_URL || process.env.APP_URL || '').trim().replace(/\/+$/, '');
+  const isPreviewHost = /^https?:\/\/(?:localhost|127\.0\.0\.1|ais-(?:dev|pre)-[^/]+\.run\.app)/i.test(envUrl);
+  const siteUrl = /^https?:\/\//i.test(envUrl) && !isPreviewHost ? envUrl : DEFAULT_SITE_URL;
   let resolvedOutDir = '';
 
   return {
@@ -95,12 +98,23 @@ function cloudflareSeoPlugin() {
     },
     transformIndexHtml(html) {
       if (!siteUrl) return html;
-      return html
-        .replace(
-          '<!-- BILTRONIX_SEO_START -->',
-          `<!-- BILTRONIX_SEO_START -->\n    <link rel="canonical" href="${siteUrl}/" />\n    <meta property="og:url" content="${siteUrl}/" />`
-        )
+      let next = html
+        .replaceAll('https://biltronix.com.ng', siteUrl)
         .replaceAll('content="/studio/hero-sedan.jpg"', `content="${siteUrl}/studio/hero-sedan.jpg"`);
+
+      if (!/rel="canonical"/i.test(next)) {
+        next = next.replace(
+          '<!-- BILTRONIX_SEO_START -->',
+          `<!-- BILTRONIX_SEO_START -->\n    <link rel="canonical" href="${siteUrl}/" />`
+        );
+      }
+      if (!/property="og:url"/i.test(next)) {
+        next = next.replace(
+          '<!-- BILTRONIX_SEO_START -->',
+          `<!-- BILTRONIX_SEO_START -->\n    <meta property="og:url" content="${siteUrl}/" />`
+        );
+      }
+      return next;
     },
     closeBundle() {
       if (!siteUrl || !resolvedOutDir) return;

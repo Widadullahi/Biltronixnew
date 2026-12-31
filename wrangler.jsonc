@@ -18,6 +18,7 @@
   ],
   "vars": {
     "ENVIRONMENT": "production",
+    "APP_URL": "https://biltronix.com.ng",
     "ACCESS_TOKEN_EXPIRES_IN": "15m",
     "REFRESH_TOKEN_EXPIRES_IN": "30d",
     "EMAIL_FROM": ""

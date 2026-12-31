@@ -388,6 +388,46 @@
       -20px 0 60px rgba(0, 0, 0, 0.58),
       -1px 0 0 rgba(255, 255, 255, 0.08);
   }
+
+  /* ── Cinematic Intro Preloader & Visual Hero Motion ── */
+  @keyframes introProgressFill {
+    0% {
+      transform: scaleX(0);
+    }
+    100% {
+      transform: scaleX(1);
+    }
+  }
+
+  @keyframes heroKenBurns {
+    0% {
+      transform: scale(1.0);
+    }
+    100% {
+      transform: scale(1.08);
+    }
+  }
+
+  .intro-progress-fill {
+    transform-origin: left center;
+    animation: introProgressFill 1.18s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    will-change: transform;
+  }
+
+  .animate-ken-burns {
+    animation: heroKenBurns 6.5s ease-out forwards;
+    will-change: transform;
+  }
+
+  .marquee-logo-light {
+    opacity: 0.85;
+    transition: opacity 220ms ease, transform 220ms ease;
+  }
+
+  .marquee-logo-light:hover {
+    opacity: 1;
+    transform: scale(1.06);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -402,7 +442,9 @@
   .animate-drawer-in-right,
   .animate-drawer-in-left,
   .animate-scrim-in,
-  .mobile-nav-item-enter {
+  .mobile-nav-item-enter,
+  .intro-progress-fill,
+  .animate-ken-burns {
     animation: none !important;
     transition: none !important;
   }

@@ -426,7 +426,7 @@ export function getRouteSeoPayload(rawPath, origin, dynamicData = {}) {
       robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
       canonicalUrl,
       ogType: 'website',
-      ogImage: `${origin}/prepurchase-inspection.jpg`,
+      ogImage: `${origin}/images/hero-repair-workshop.jpg`,
       ogImageAlt: 'Biltronix Pre-Purchase Vehicle Inspection Portal and Digital PDF Reporting',
       jsonLd: {
         '@context': 'https://schema.org',
@@ -528,6 +528,7 @@ export function injectSeoIntoHtml(htmlTemplate, seo) {
     `    <meta name="robots" content="${escapeHtmlAttr(seo.robots)}" />`,
     `    <meta name="author" content="${escapeHtmlAttr(SITE_NAME)}" />`,
     `    <meta name="application-name" content="${escapeHtmlAttr(SITE_NAME)}" />`,
+    '    <meta name="geo.region" content="NG" />',
     `    <link rel="canonical" href="${escapeHtmlAttr(seo.canonicalUrl)}" />`,
     `    <meta property="og:site_name" content="${escapeHtmlAttr(SITE_NAME)}" />`,
     `    <meta property="og:locale" content="en_NG" />`,
@@ -536,6 +537,7 @@ export function injectSeoIntoHtml(htmlTemplate, seo) {
     `    <meta property="og:title" content="${escapeHtmlAttr(seo.title)}" />`,
     `    <meta property="og:description" content="${escapeHtmlAttr(seo.description)}" />`,
     `    <meta property="og:image" content="${escapeHtmlAttr(seo.ogImage)}" />`,
+    '    <meta property="og:image:type" content="image/jpeg" />',
     `    <meta property="og:image:width" content="1200" />`,
     `    <meta property="og:image:height" content="630" />`,
     `    <meta property="og:image:alt" content="${escapeHtmlAttr(seo.ogImageAlt)}" />`,
@@ -600,7 +602,7 @@ export function buildSitemapXml(origin) {
       changefreq: 'weekly',
       priority: '0.85',
       images: [
-        { loc: `${origin}/prepurchase-inspection.jpg`, title: 'Pre-Purchase Vehicle Inspection & PDF Reporting Portal' },
+        { loc: `${origin}/images/hero-repair-workshop.jpg`, title: 'Pre-Purchase Vehicle Inspection & PDF Reporting Portal' },
       ],
     },
     {
@@ -609,6 +611,7 @@ export function buildSitemapXml(origin) {
       priority: '0.8',
       images: [
         { loc: `${origin}/studio/engine-bay.jpg`, title: 'Automotive Maintenance Tips & Technical Guides' },
+        { loc: `${origin}/studio/store-motor-oil.jpg`, title: 'Routine Oil, Filter & Vehicle Care Guides' },
       ],
     },
   ];
