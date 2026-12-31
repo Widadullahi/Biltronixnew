@@ -36,6 +36,8 @@ export default function InteractiveServicesSection({
   const [selectedNumber, setSelectedNumber] = useState(services[0]?.number || '01');
   const [estimateNumbers, setEstimateNumbers] = useState([]);
   const [macroZoom, setMacroZoom] = useState(1.04);
+  const [mobileShowAll, setMobileShowAll] = useState(false);
+  const [mobileExpandedNumber, setMobileExpandedNumber] = useState(null);
 
   const sectionRef = useRef(null);
   const stageRef = useRef(null);
@@ -256,22 +258,27 @@ export default function InteractiveServicesSection({
       id="repairs"
       ref={sectionRef}
       aria-label="Workshop Services and Starting Rates"
-      className="relative w-full scroll-mt-24 border-y border-white/90 bg-white/65 py-16 lg:py-24"
+      className="relative w-full scroll-mt-24 border-y border-white/90 bg-white/65 py-10 sm:py-14 lg:py-24"
     >
       <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-20">
         {/* Full-Width Editorial Header + Search & View Switcher */}
-        <div className="mb-8 flex flex-col gap-6 lg:mb-10 lg:flex-row lg:items-end lg:justify-between">
+        <div className="mb-5 flex flex-col gap-4 sm:mb-8 lg:mb-10 lg:flex-row lg:items-end lg:justify-between lg:gap-6">
           <div className="max-w-3xl">
-            <p className="m-0 mb-2 text-xs font-semibold tracking-wider text-brand-copper-dark">
+            <p className="m-0 mb-1.5 text-xs font-semibold tracking-wider text-brand-copper-dark lg:mb-2">
               Workshop Services &amp; Starting Rates
             </p>
-            <h2 className="m-0 font-heading text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl [text-wrap:balance]">
+            <h2 className="m-0 font-heading text-2xl font-bold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl [text-wrap:balance]">
               Specialized Repair, Calibration &amp; Technical Services
             </h2>
-            <p className="m-0 mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
-              Scroll step by step through our 11 specialist workshop divisions to inspect each bay,
-              zoom into the equipment, build a multi-service estimate, or click View Specs for full
-              deliverables.
+            <p className="m-0 mt-2 text-sm leading-relaxed text-slate-600 lg:mt-3 lg:text-base">
+              <span className="lg:hidden">
+                Tap any service to view deliverables, estimate rates, or book directly.
+              </span>
+              <span className="hidden lg:inline">
+                Scroll step by step through our 11 specialist workshop divisions to inspect each bay,
+                zoom into the equipment, build a multi-service estimate, or click View Specs for full
+                deliverables.
+              </span>
             </p>
           </div>
 
@@ -279,7 +286,7 @@ export default function InteractiveServicesSection({
           <div className="flex flex-wrap items-center gap-3">
             <div className="relative flex-1 sm:w-72 sm:flex-none">
               <i
-                className="fas fa-search pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-xs text-slate-400"
+                className="fas fa-search pointer-events-none absolute left-3.5 top-1/2 z-10 -translate-y-1/2 text-xs text-slate-400"
                 aria-hidden="true"
               ></i>
               <input
@@ -303,7 +310,7 @@ export default function InteractiveServicesSection({
             </div>
 
             <div
-              className="glass-surface-light inline-flex rounded-xl p-1"
+              className="glass-surface-light hidden rounded-xl p-1 lg:inline-flex"
               role="group"
               aria-label="Switch services layout"
             >
@@ -333,10 +340,10 @@ export default function InteractiveServicesSection({
           </div>
         </div>
 
-        {/* Interactive Category Tabs */}
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-4 lg:mb-10">
+        {/* Interactive Category Tabs (single-row swipe strip on mobile) */}
+        <div className="mb-5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-4 lg:mb-10">
           <div
-            className="glass-surface-light flex flex-wrap items-center gap-1 rounded-xl p-1"
+            className="glass-surface-light flex max-w-full flex-nowrap items-center gap-1 overflow-x-auto rounded-xl p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:flex-wrap"
             role="tablist"
             aria-label="Filter workshop services by category"
           >
@@ -346,8 +353,11 @@ export default function InteractiveServicesSection({
                 type="button"
                 role="tab"
                 aria-selected={activeCategory === category}
-                onClick={() => setActiveCategory(category)}
-                className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition-all duration-200 active:scale-[0.98] whitespace-nowrap shrink-0 ${
+                onClick={() => {
+                  setActiveCategory(category);
+                  setMobileExpandedNumber(null);
+                }}
+                className={`rounded-lg px-3 py-2 text-xs font-semibold transition-all duration-200 active:scale-[0.98] whitespace-nowrap shrink-0 sm:px-3.5 ${
                   activeCategory === category
                     ? 'bg-primary text-white shadow-sm'
                     : 'text-slate-600 hover:bg-white/80 hover:text-slate-900'
@@ -450,9 +460,182 @@ export default function InteractiveServicesSection({
             </button>
           </div>
         ) : viewMode === 'cards' ? (
-          <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-10">
-            {/* Sticky Photorealistic 3D-Parallax Cinema Stage (Right Column on Desktop, Top on Mobile) */}
-            <div className="order-1 lg:order-2 lg:sticky lg:top-24 lg:col-span-7">
+          <>
+            {/* Compact Mobile Visual Service Cards (each service paired with its own photo) */}
+            <div className="lg:hidden">
+              {(() => {
+                const isFiltering = activeCategory !== 'All Services' || searchQuery.trim().length > 0;
+                const MOBILE_PREVIEW_COUNT = 6;
+                const visibleMobileServices =
+                  mobileShowAll || isFiltering
+                    ? filteredServices
+                    : filteredServices.slice(0, MOBILE_PREVIEW_COUNT);
+                const hiddenCount = filteredServices.length - visibleMobileServices.length;
+
+                return (
+                  <>
+                    <div className="space-y-3">
+                      {visibleMobileServices.map((service) => {
+                        const isExpanded = mobileExpandedNumber === service.number;
+                        const isInEstimate = estimateNumbers.includes(service.number);
+                        return (
+                          <article
+                            key={`mob-${service.number}`}
+                            className={`overflow-hidden rounded-2xl border bg-white/95 shadow-[0_6px_20px_rgba(15,23,42,0.05)] transition-all duration-200 ${
+                              isExpanded
+                                ? 'border-brand-copper/70 shadow-[0_14px_30px_rgba(0,31,63,0.1)]'
+                                : 'border-slate-200/80'
+                            }`}
+                          >
+                            <div
+                              role="button"
+                              tabIndex={0}
+                              aria-expanded={isExpanded}
+                              onClick={() => {
+                                setSelectedNumber(service.number);
+                                setMobileExpandedNumber((prev) =>
+                                  prev === service.number ? null : service.number
+                                );
+                              }}
+                              onKeyDown={(e) => {
+                                if (e.key === 'Enter' || e.key === ' ') {
+                                  e.preventDefault();
+                                  setSelectedNumber(service.number);
+                                  setMobileExpandedNumber((prev) =>
+                                    prev === service.number ? null : service.number
+                                  );
+                                }
+                              }}
+                              className="flex cursor-pointer items-center gap-3 p-2.5"
+                            >
+                              {/* Paired Workshop Thumbnail */}
+                              <div className="relative h-20 w-24 shrink-0 overflow-hidden rounded-xl bg-slate-900">
+                                <img
+                                  src={service.image}
+                                  alt={service.title}
+                                  loading="lazy"
+                                  referrerPolicy="no-referrer"
+                                  className="h-full w-full object-cover"
+                                />
+                                <span className="absolute left-1.5 top-1.5 rounded bg-slate-950/75 px-1.5 py-0.5 font-mono text-[10px] font-bold text-brand-copper-light backdrop-blur-sm tabular-nums">
+                                  {service.number}
+                                </span>
+                              </div>
+
+                              {/* Compact Title, Rate & Turnaround */}
+                              <div className="min-w-0 flex-1 py-0.5">
+                                <h3 className="m-0 line-clamp-2 font-heading text-[15px] font-bold leading-snug text-slate-900">
+                                  {service.title}
+                                </h3>
+                                <p className="m-0 mt-1 font-mono text-xs font-bold text-primary tabular-nums">
+                                  {service.price}
+                                </p>
+                                <div className="mt-1 flex items-center justify-between gap-2 text-[11px] text-slate-500">
+                                  <span className="truncate">Est. {service.turnaround}</span>
+                                  <span className="inline-flex shrink-0 items-center gap-1 font-semibold text-brand-copper-dark">
+                                    {isExpanded ? 'Less' : 'Details'}
+                                    <i
+                                      className={`fas fa-chevron-down text-[9px] transition-transform duration-200 ${
+                                        isExpanded ? 'rotate-180' : ''
+                                      }`}
+                                      aria-hidden="true"
+                                    />
+                                  </span>
+                                </div>
+                              </div>
+                            </div>
+
+                            {/* Inline Expandable Summary & Actions */}
+                            {isExpanded && (
+                              <div className="border-t border-slate-200/75 bg-slate-50/70 px-3.5 py-3">
+                                <p className="m-0 text-xs leading-relaxed text-slate-600">
+                                  {service.description}
+                                </p>
+
+                                <ul className="m-0 mt-2.5 space-y-1.5 p-0 list-none">
+                                  {service.deliverables.slice(0, 3).map((spec) => (
+                                    <li
+                                      key={spec}
+                                      className="flex items-start gap-2 text-[11px] font-medium text-slate-700"
+                                    >
+                                      <i
+                                        className="fas fa-check mt-0.5 text-[9px] text-brand-copper-dark"
+                                        aria-hidden="true"
+                                      />
+                                      <span>{spec}</span>
+                                    </li>
+                                  ))}
+                                </ul>
+
+                                <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-slate-200/70 pt-3">
+                                  <a
+                                    href={GOOGLE_BOOKING_FORM_URL}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex min-h-[40px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-primary px-3.5 py-2 text-xs font-bold text-white no-underline transition-colors active:scale-[0.98] whitespace-nowrap"
+                                  >
+                                    Book Service
+                                    <i className="fas fa-arrow-right text-[9px]" aria-hidden="true" />
+                                  </a>
+
+                                  <button
+                                    type="button"
+                                    onClick={() => toggleEstimateItem(service.number)}
+                                    className={`inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition-all active:scale-[0.98] whitespace-nowrap ${
+                                      isInEstimate
+                                        ? 'border-brand-copper bg-brand-copper text-slate-950'
+                                        : 'border-slate-300 bg-white text-slate-800'
+                                    }`}
+                                  >
+                                    <i
+                                      className={`fas ${isInEstimate ? 'fa-check' : 'fa-plus'} text-[9px]`}
+                                      aria-hidden="true"
+                                    />
+                                    {isInEstimate ? 'Added' : 'Estimate'}
+                                  </button>
+
+                                  {service.portalLink && (
+                                    <Link
+                                      to={service.portalLink}
+                                      className="inline-flex min-h-[40px] w-full items-center justify-center rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-primary no-underline"
+                                    >
+                                      Open Inspection Portal →
+                                    </Link>
+                                  )}
+                                </div>
+                              </div>
+                            )}
+                          </article>
+                        );
+                      })}
+                    </div>
+
+                    {!isFiltering && filteredServices.length > MOBILE_PREVIEW_COUNT && (
+                      <button
+                        type="button"
+                        onClick={() => setMobileShowAll((prev) => !prev)}
+                        className="mt-4 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-3 text-xs font-bold text-primary shadow-sm transition-colors active:scale-[0.99]"
+                      >
+                        {mobileShowAll
+                          ? 'Show fewer services'
+                          : `Show ${hiddenCount} more services (${filteredServices.length} total)`}
+                        <i
+                          className={`fas fa-chevron-down text-[10px] transition-transform duration-200 ${
+                            mobileShowAll ? 'rotate-180' : ''
+                          }`}
+                          aria-hidden="true"
+                        />
+                      </button>
+                    )}
+                  </>
+                );
+              })()}
+            </div>
+
+            {/* Desktop Sticky Photorealistic Cinema Stage + Scroll Chapters */}
+            <div className="hidden items-start gap-8 lg:grid lg:grid-cols-12 lg:gap-10">
+              {/* Sticky Photorealistic 3D-Parallax Cinema Stage (Right Column on Desktop) */}
+              <div className="order-1 lg:order-2 lg:sticky lg:top-24 lg:col-span-7">
               <div
                 ref={stageRef}
                 onPointerMove={handleStagePointerMove}
@@ -727,7 +910,8 @@ export default function InteractiveServicesSection({
                 );
               })}
             </div>
-          </div>
+            </div>
+          </>
         ) : (
           <div className="animate-spotlight glass-surface-light overflow-hidden rounded-2xl">
             <div className="divide-y divide-slate-200/70">
@@ -803,7 +987,7 @@ export default function InteractiveServicesSection({
           <div
             ref={spotlightRef}
             key={selectedService.number}
-            className="animate-spotlight glass-surface-light relative mt-12 overflow-hidden rounded-2xl scroll-mt-24"
+            className="animate-spotlight glass-surface-light relative mt-8 hidden overflow-hidden rounded-2xl scroll-mt-24 lg:mt-12 lg:block"
           >
             <div className="grid lg:grid-cols-12">
               {/* Left Photo Stage */}

@@ -519,7 +519,7 @@ export default function HomePage() {
         <div className="relative z-10 flex w-full flex-col justify-between px-4 py-6 sm:px-6 sm:py-9 lg:min-h-[calc(100vh-72px)] lg:px-10 lg:py-12 xl:px-14 2xl:px-20">
           <div className="grid flex-1 items-center gap-6 sm:gap-8 lg:grid-cols-12 lg:gap-10 xl:gap-12">
             {/* Left High-Contrast Showroom Headline & Actions */}
-            <div className="flex flex-col justify-center py-1 lg:col-span-5 lg:pr-4">
+            <div className="flex min-w-0 flex-col justify-center py-1 lg:col-span-5 lg:pr-4">
               <p
                 style={{ animationDelay: '0ms' }}
                 className="animate-hero-rise m-0 mb-2.5 text-xs font-semibold tracking-[0.16em] text-brand-copper-light"
@@ -529,7 +529,7 @@ export default function HomePage() {
 
               <h1
                 style={{ animationDelay: '60ms' }}
-                className="animate-hero-rise m-0 mb-3.5 font-heading text-[clamp(2.1rem,4.3vw,4rem)] font-bold leading-[1.04] tracking-tight text-white [text-wrap:balance]"
+                className="animate-hero-rise m-0 mb-3.5 font-heading text-[clamp(1.9rem,4.3vw,4rem)] font-bold leading-[1.06] tracking-tight text-white [text-wrap:balance]"
               >
                 Precision Repairs,{' '}
                 <span className="bg-gradient-to-r from-brand-copper-light via-[#f0d8c0] to-brand-copper bg-clip-text text-transparent">
@@ -583,9 +583,9 @@ export default function HomePage() {
                     key={item.label}
                     type="button"
                     onClick={() => handleInspectIn3D(item.subsystem)}
-                    className="group rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-left backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-copper/50 hover:bg-white/10 active:scale-[0.98]"
+                    className="group min-w-0 rounded-xl border border-white/10 bg-white/5 px-3 py-2.5 text-left backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-copper/50 hover:bg-white/10 active:scale-[0.98] sm:px-3.5"
                   >
-                    <p className="m-0 flex items-center justify-between gap-1.5 text-xs font-semibold text-white sm:text-[13px]">
+                    <p className="m-0 flex min-w-0 items-center justify-between gap-1.5 text-xs font-semibold text-white sm:text-[13px]">
                       <span className="truncate">{item.label}</span>
                       <i
                         className="fas fa-arrow-right shrink-0 text-[9px] text-brand-copper-light transition-transform duration-200 group-hover:translate-x-0.5"
@@ -622,7 +622,7 @@ export default function HomePage() {
             <div
               ref={hero3DRef}
               style={{ animationDelay: '140ms' }}
-              className="animate-hero-rise lg:col-span-7"
+              className="animate-hero-rise min-w-0 lg:col-span-7"
             >
               <div className="rounded-[1.15rem] border border-white/15 bg-white/5 p-1.5 shadow-[0_32px_80px_rgba(0,0,0,0.55)] backdrop-blur-sm sm:p-2">
                 <DiagnosticCar3D focusRequest={focus3DRequest} />
