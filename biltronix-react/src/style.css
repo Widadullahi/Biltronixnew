@@ -286,6 +286,91 @@
       0 4px 12px rgba(15, 23, 42, 0.05),
       inset 0 1px 0 rgba(255, 255, 255, 1);
   }
+
+  /* ── Mobile Navigation Drawer & Scrim Motion ── */
+  @keyframes mobileNavItemIn {
+    0% {
+      opacity: 0;
+      transform: translate3d(18px, 0, 0);
+    }
+    100% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes mobileDrawerSlideIn {
+    0% {
+      opacity: 0.6;
+      transform: translate3d(100%, 0, 0);
+    }
+    100% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes mobileDrawerLeftIn {
+    0% {
+      opacity: 0.6;
+      transform: translate3d(-100%, 0, 0);
+    }
+    100% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes mobileScrimFade {
+    0% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+
+  .mobile-nav-item-enter {
+    opacity: 0;
+    transform: translate3d(18px, 0, 0);
+    transition:
+      opacity 280ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 320ms cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 180ms ease,
+      color 180ms ease;
+  }
+
+  .mobile-nav-item-enter.is-open {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  .animate-drawer-in-right {
+    animation: mobileDrawerSlideIn 340ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .animate-drawer-in-left {
+    animation: mobileDrawerLeftIn 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .animate-scrim-in {
+    animation: mobileScrimFade 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  /* Sleek mobile menu solid-backed luxury surfaces (zero messy bleed-through) */
+  .mobile-drawer-light {
+    background: linear-gradient(175deg, #ffffff 0%, #f8fafc 60%, #f1f5f9 100%);
+    box-shadow:
+      -20px 0 60px rgba(0, 19, 38, 0.22),
+      -2px 0 12px rgba(15, 23, 42, 0.08);
+  }
+
+  .mobile-drawer-dark {
+    background: linear-gradient(175deg, #071326 0%, #050d1b 65%, #030812 100%);
+    box-shadow:
+      -20px 0 60px rgba(0, 0, 0, 0.58),
+      -1px 0 0 rgba(255, 255, 255, 0.08);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -296,12 +381,17 @@
   .animate-spotlight,
   .animate-float-gentle,
   .brand-marquee-track,
-  .btn-shimmer::after {
+  .btn-shimmer::after,
+  .animate-drawer-in-right,
+  .animate-drawer-in-left,
+  .animate-scrim-in,
+  .mobile-nav-item-enter {
     animation: none !important;
     transition: none !important;
   }
 
-  .reveal-block {
+  .reveal-block,
+  .mobile-nav-item-enter {
     opacity: 1 !important;
     transform: none !important;
   }

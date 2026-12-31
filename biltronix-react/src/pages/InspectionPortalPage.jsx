@@ -1890,10 +1890,10 @@ export default function InspectionPortalPage() {
           aria-label="Workspace menu"
         >
           <div
-            className="fixed inset-0 bg-slate-950/50 backdrop-blur-xs"
+            className="animate-scrim-in fixed inset-0 bg-[#001326]/55 backdrop-blur-[5px]"
             onClick={() => setMobileSidebarOpen(false)}
           />
-          <aside className="relative z-10 flex h-full w-72 max-w-[85vw] flex-col bg-white shadow-2xl">
+          <aside className="animate-drawer-in-left relative z-10 flex h-full w-72 max-w-[85vw] flex-col bg-white shadow-[20px_0_60px_rgba(0,19,38,0.22)]">
             {sidebarContent}
           </aside>
         </div>
